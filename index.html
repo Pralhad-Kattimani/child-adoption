@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="content">
+    <h1>Welcome to PK Adoption Home</h1>
+<header>
+  <nav id="navLinks" style="display: none;">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pr.html">Child Profiles</a></li>
+      <li><a href="adoptionprocess.html">Adoption Process</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+    </ul>
+  </nav>
+  <button id="logoutBtn" style="display:none;" onclick="logoutUser()">Logout</button>
+
+</header>
+
+
+ <!-- <section id="home">
+  <h2>Start Your Adoption Journey</h2>
+  <details>
+    <summary>Details</summary>
+    <p>Find children who need loving homes. Begin your adoption process today.</p>
+    <p>Step 1: Register - Create an account on our platform.</p>
+    <p>Step 2: Apply - Fill out the adoption application form.</p>
+    <p>Step 3: Background Check - Complete necessary background checks.</p>
+    <p>Step 4: Home Visit - Schedule a visit with a social worker.</p>
+    <p>Step 5: Select Child - Browse profiles and choose the child you'd like to adopt.</p>
+    <p>Step 6: Finalize - Complete legal paperwork and finalize the adoption.</p>
+  </details>
+</section>-->
+
+<!-- ✅ Add this new part below -->
+<section id="agencyInfo" style="display: none;">
+  <div class="agency-card">
+    <h2>About PK Adoption Agency</h2>
+    <p>
+      Welcome to <strong>PK Adoption Home</strong> — a trusted organization helping children find loving families.
+    </p>
+    <p>
+      Our mission is to bring happiness and stability to both children and adoptive parents by ensuring a smooth and transparent adoption process.
+    </p>
+    <p>
+      We work closely with certified social workers, legal experts, and care homes to ensure every adoption is safe, legal, and filled with love.
+    </p>
+    <p>
+      Thank you for trusting us to be part of your journey 💛.
+    </p>
+  </div>
+</section>
+<!-- ✅ End of new part -->
+
+<div class="login-container">
+  <!-- your register + login forms stay here -->
+</div>
+
+
+  <div class="login-container">
+    <!-- Register Form -->
+    <form id="registerForm">
+      <h2>Register</h2>
+      <label>Username:</label>
+      <input type="text" id="regName" required>
+      <label>Password:</label>
+      <input type="password" id="regPassword" required>
+      <label>Phone:</label>
+      <input type="text" id="regPhone" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);"  required>
+      <label>Email:</label>
+      <input type="email" id="regEmail" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <!-- Toggle Button -->
+    <button type="button" class="toggle-btn" onclick="toggleLogin()">Login</button>
+
+    <!-- Login Form (hidden initially) -->
+    <form id="loginForm" style="display: none;">
+      <h2>Login</h2>
+      <label>Email:</label>
+      <input type="email" id="loginEmail" required>
+      <label>Password:</label>
+      <input type="password" id="loginPassword" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+  
+
+
+
+  <script src="adopt1.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="appoinment.css">
+</head>
+<body>
+  <h2 class="form-title">Book Appointment</h2> <!-- Heading above form -->
+
+  <form id="appointmentForm">
+    <label>Child Name:</label>
+    <input type="text" id="childName" readonly />
+
+    <label>Your Name:</label>
+    <input type="text" id="userName" required />
+
+    <label>Email:</label>
+    <input type="email" id="email" required />
+
+    <label>Phone:</label>
+    <input type="tel" id="phone" pattern="[0-9]{10}" title="Enter 10-digit phone number" required />
+
+    <label>Appointment Date:</label>
+    <input type="date" id="date" required />
+
+    <button type="submit">Book Appointment</button>
+    <p id="message"></p>
+  </form>
+
+ <script>
+  // Get child name from URL
+  const params = new URLSearchParams(window.location.search);
+  const child = params.get("child");
+  document.getElementById("childName").value = child || "";
+
+  // Submit form
+  document.getElementById("appointmentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    const data = {
+      childName: document.getElementById("childName").value,
+      fullname: document.getElementById("userName").value,
+      email: document.getElementById("email").value,
+      date: document.getElementById("date").value,
+      phone: document.getElementById("phone").value
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Server error");
+
+      // ✅ Show alert and redirect
+      alert(result.message); // Shows popup
+      window.location.href = "pr.html"; // Redirect back to child profiles (or your homepage)
+      
+    } catch (err) {
+      alert("Error: " + err.message); // Show error in alert
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin-left: 10px;
+  background-image: url('secondmain.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  color: white;
+}
+
+/* Heading */
+h1 {
+  color: #FFD700;
+  text-align: center;
+  font-size: 3rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  margin-top: 10px;
+}
+
+/* Navigation */
+header ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  margin: 12px 0;
+}
+
+a {
+  color: #0056b3;
+  text-decoration: none;
+  font-weight: bold;
+}
+a:hover {
+  color: #FFD700;
+}
+
+/* Section text */
+#home {
+  color: #FFD700;
+  text-align: center;
+  margin: 20px auto;
+}
+
+details p {
+  color: #FFD700;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+  margin: 5px 0;
+}
+
+/* Forms Container */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* Form Style */
+form {
+  margin-top: 10px;
+  padding: 20px;
+  width: 300px;
+  background-color: #2d3e50;
+  border: 2px solid black;
+  border-radius: 8px;
+  text-align: center;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+form h2 {
+  margin-bottom: 15px;
+  color: #FFD700;
+}
+
+form input {
+  width: 90%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+}
+
+form input:hover {
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+/* Labels */
+label {
+  color: white;
+  font-size: 14px;
+  display: block;
+  margin-top: 10px;
+  text-align: left;
+  margin-left: 20px;
+}
+
+/* Buttons */
+button {
+  font-size: 1rem;
+  padding: 10px 15px;
+  margin-top: 15px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  transform: scale(1);
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Toggle Button Style */
+.toggle-btn {
+  margin-top: 20px;
+  width: 300px;
+  font-weight: bold;
+}
+/* Logout Button */
+#logoutBtn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  padding: 8px 16px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#logoutBtn:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#logoutBtn:active {
+  transform: scale(1);
+  box-shadow: none;
+}
+/* --- Agency Section Style --- */
+#agencyInfo {
+  display: none;
+  padding: 40px;
+  text-align: center;
+}
+
+.agency-card {
+  background: rgba(44, 62, 80, 0.9);
+  color: #f1c40f;
+  width: 70%;
+  margin: 30px auto;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.agency-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(241, 196, 15, 0.5);
+}
+
+/* Animation for fade-in */
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Agency Section */
+#agencyInfo {
+  margin: 20px auto;
+  max-width: 800px;
+  padding: 20px;
+  border-radius: 10px;
+  color: #FFD700;
+  text-align: center;
+  opacity: 0;           /* Start hidden for animation */
+  transform: translateY(20px); /* Start slightly lower */
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* When JS adds .fade-in */
+#agencyInfo.fade-in {
+  opacity: 1;
+  transform: translateY(0); /* Slide up to original position */
+}
+
+/* Headings */
+#agencyInfo h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+/* Paragraphs */
+#agencyInfo p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
